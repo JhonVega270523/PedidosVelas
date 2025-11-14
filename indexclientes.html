@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Pedidos - Detalles Laurel Medellín</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5530;
+            --secondary: #d4af37;
+            --accent: #8b4513;
+            --light: #f5f5dc;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --text: #333333;
+            --background: #f9f9f9;
+            --info: #2196f3;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #1e3a23);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(212,175,55,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            position: relative;
+            font-weight: 300;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--secondary);
+            position: relative;
+        }
+        
+        .card-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        select, input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+        
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            background-color: white;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        .checkbox-group label {
+            margin-bottom: 0;
+        }
+        
+        .btn {
+            background-color: var(--secondary);
+            color: var(--primary);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: #c19b2a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #43a047;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #f57c00;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #e53935;
+        }
+        
+        .btn-info {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background-color: #1976d2;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn-sm {
+            padding: 10px;
+            font-size: 0.9rem;
+            min-width: 40px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 300px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        /* Navegación */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-tab:hover {
+            background: #f5f5f5;
+            color: var(--accent);
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Galería de imágenes de velas */
+        .candle-gallery {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .candle-gallery-item {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+        
+        .candle-gallery-image {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+            margin-bottom: 8px;
+        }
+        
+        .candle-gallery-label {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Tabla de precios unificada */
+        .unified-price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .unified-price-table th, .unified-price-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .unified-price-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .unified-price-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .price-section {
+            background-color: rgba(44, 85, 48, 0.1);
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--secondary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .col {
+                flex: 100%;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .candle-gallery {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .candle-gallery-item {
+                min-width: 100%;
+            }
+            
+            .candle-gallery-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestor de Pedidos - Detalles Laurel Medellín</h1>
+            <p class="subtitle">Velas Navideñas Personalizadas</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="order">Realiza tu Pedido</div>
+            <div class="nav-tab" data-tab="prices">Precios</div>
+        </div>
+        
+        <!-- Pestaña Realiza tu Pedido -->
+        <div id="order-tab" class="tab-content active">
+            <div class="row">
+                <div class="col">
+                    <div class="card">
+                        <h2 class="card-title">Información del Pedido</h2>
+                        
+                        <div class="form-group">
+                            <label for="packaging">Tipo de Empaque:</label>
+                            <select id="packaging">
+                                <option value="">Seleccione un empaque</option>
+                                <option value="Caja">Caja</option>
+                                <option value="Bolsa">Bolsa</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="candleType">Tipo de Vela:</label>
+                            <select id="candleType">
+                                <option value="">Seleccione un tipo de vela</option>
+                                <option value="Blancas">Blancas</option>
+                                <option value="Mirellas">Mirellas</option>
+                                <option value="Pesebre">Pesebre</option>
+                                <option value="Colores">Colores</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="woodBase">
+                                <label for="woodBase">Añadir Base en Madera (+$12.000)</label>
+                            </div>
+                        </div>
+                        
+                        <div id="woodBaseMessageGroup" class="form-group hidden">
+                            <label for="woodBaseMessage">Mensaje para personalizar la base en madera:</label>
+                            <textarea id="woodBaseMessage" rows="3" placeholder="Escribe el mensaje para personalizar la base..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerName">Nombre de quien realiza el pedido:</label>
+                            <input type="text" id="customerName" placeholder="Ingrese su nombre completo">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerPhone">Teléfono de contacto:</label>
+                            <input type="tel" id="customerPhone" placeholder="Ingrese su número de teléfono">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryDate">Fecha de entrega deseada:</label>
+                            <input type="date" id="deliveryDate" min="">
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="card-title">Personalización de Velas</h2>
+                        <p>Ingrese hasta 10 nombres o palabras para personalizar las velas (una por línea):</p>
+                        <div class="form-group">
+                            <textarea id="candlePersonalization" rows="10" placeholder="Escriba cada nombre o palabra en una línea diferente..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Guardando pedido en Google Sheets...</p>
+                    </div>
+                    
+                    <button id="confirmOrderBtn" class="btn btn-success btn-block">
+                        <i class="fas fa-check"></i>
+                        <span>Confirmar Pedido</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pestaña Precios -->
+        <div id="prices-tab" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">Nuestras Velas</h2>
+                
+                <div class="candle-gallery">
+                    <div class="candle-gallery-item">
+                        <img src="images/Blancas.jpeg" alt="Velas Blancas" class="candle-gallery-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDE1MCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNzUgNjBINjVWNzBINzVWODBINjVWNzBINjVWNjBaTTg1IDYwSDk1VjcwSDg1VjgwSDc1VjcwSDg1VjYwWk03NSA5MEg4NVYxMDBINzVWOTBaTTY1IDkwSDc1VjEwMEg2NVY5MFoiIGZpbGw9IiNkZGRkZGQiLz4KPC9zdmc+'">
+                        <div class="candle-gallery-label">Blancas</div>
+                    </div>
+                    <div class="candle-gallery-item">
+                        <img src="images/Mirellas.jpeg" alt="Velas Mirellas" class="candle-gallery-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDE1MCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNzUgNjBINjVWNzBINzVWODBINjVWNzBINjVWNjBaTTg1IDYwSDk1VjcwSDg1VjgwSDc1VjcwSDg1VjYwWk03NSA5MEg4NVYxMDBINzVWOTBaTTY1IDkwSDc1VjEwMEg2NVY5MFoiIGZpbGw9IiNkZGRkZGQiLz4KPC9zdmc+'">
+                        <div class="candle-gallery-label">Mirellas</div>
+                    </div>
+                    <div class="candle-gallery-item">
+                        <img src="images/Pesebre.jpeg" alt="Velas Pesebre" class="candle-gallery-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDE1MCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNzUgNjBINjVWNzBINzVWODBINjVWNzBINjVWNjBaTTg1IDYwSDk1VjcwSDg1VjgwSDc1VjcwSDg1VjYwWk03NSA5MEg4NVYxMDBINzVWOTBaTTY1IDkwSDc1VjEwMEg2NVY5MFoiIGZpbGw9IiNkZGRkZGQiLz4KPC9zdmc+'">
+                        <div class="candle-gallery-label">Pesebre</div>
+                    </div>
+                    <div class="candle-gallery-item">
+                        <img src="images/Colores.jpeg" alt="Velas Colores" class="candle-gallery-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDE1MCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNzUgNjBINjVWNzBINzVWODBINjVWNzBINjVWNjBaTTg1IDYwSDk1VjcwSDg1VjgwSDc1VjcwSDg1VjYwWk03NSA5MEg4NVYxMDBINzVWOTBaTTY1IDkwSDc1VjEwMEg2NVY5MFoiIGZpbGw9IiNkZGRkZGQiLz4KPC9zdmc+'">
+                        <div class="candle-gallery-label">Colores</div>
+                    </div>
+                </div>
+                
+                <h2 class="card-title">Precios de Referencia</h2>
+                
+                <table class="unified-price-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="price-section">
+                            <td colspan="2">Caja</td>
+                        </tr>
+                        <tr>
+                            <td>Blancas</td>
+                            <td class="price">$20.000</td>
+                        </tr>
+                        <tr>
+                            <td>Mirellas</td>
+                            <td class="price">$22.000</td>
+                        </tr>
+                        <tr>
+                            <td>Pesebre</td>
+                            <td class="price">$20.000</td>
+                        </tr>
+                        <tr>
+                            <td>Colores</td>
+                            <td class="price">$23.000</td>
+                        </tr>
+                        
+                        <tr class="price-section">
+                            <td colspan="2">Bolsa</td>
+                        </tr>
+                        <tr>
+                            <td>Blancas</td>
+                            <td class="price">$18.000</td>
+                        </tr>
+                        <tr>
+                            <td>Mirellas</td>
+                            <td class="price">$20.000</td>
+                        <tr>
+                            <td>Pesebre</td>
+                            <td class="price">$18.000</td>
+                        </tr>
+                        <tr>
+                            <td>Colores</td>
+                            <td class="price">$22.000</td>
+                        </tr>
+                        
+                        <tr class="price-section">
+                            <td colspan="2">Accesorios</td>
+                        </tr>
+                        <tr>
+                            <td>Base en Madera</td>
+                            <td class="price">$12.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Gestor de Pedidos - Detalles Laurel Medellín - Velas Navideñas</p>
+        </footer>
+    </div>
+
+    <script>
+        // URL de tu Google Apps Script Web App
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxY6WWEp9UnGflyVtPfwtqlLK2DmuP1yfP7FmjXgW9sZ8F2IIX-2TWZLLcXaJNOFFk/exec';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Precios de referencia
+            const prices = {
+                Caja: {
+                    Blancas: 20000,
+                    Mirellas: 22000,
+                    Pesebre: 20000,
+                    Colores: 23000
+                },
+                Bolsa: {
+                    Blancas: 18000,
+                    Mirellas: 20000,
+                    Pesebre: 18000,
+                    Colores: 22000
+                },
+                woodBase: 12000
+            };
+            
+            // Elementos del DOM
+            const packagingSelect = document.getElementById('packaging');
+            const candleTypeSelect = document.getElementById('candleType');
+            const woodBaseCheckbox = document.getElementById('woodBase');
+            const woodBaseMessageGroup = document.getElementById('woodBaseMessageGroup');
+            const woodBaseMessage = document.getElementById('woodBaseMessage');
+            const customerNameInput = document.getElementById('customerName');
+            const customerPhoneInput = document.getElementById('customerPhone');
+            const deliveryDateInput = document.getElementById('deliveryDate');
+            const candlePersonalization = document.getElementById('candlePersonalization');
+            const confirmOrderBtn = document.getElementById('confirmOrderBtn');
+            const loadingDiv = document.getElementById('loading');
+            
+            // Variables globales
+            let editingOrderId = null;
+            
+            // Configurar fecha mínima como hoy
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const minDate = tomorrow.toISOString().split('T')[0];
+            deliveryDateInput.min = minDate;
+            
+            // Navegación entre pestañas
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Actualizar pestañas activas
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar contenido correspondiente
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Mostrar/ocultar campo de mensaje para base de madera
+            woodBaseCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    woodBaseMessageGroup.classList.remove('hidden');
+                } else {
+                    woodBaseMessageGroup.classList.add('hidden');
+                }
+            });
+            
+            // Confirmar pedido
+            confirmOrderBtn.addEventListener('click', async function() {
+                const packaging = packagingSelect.value;
+                const candleType = candleTypeSelect.value;
+                const hasWoodBase = woodBaseCheckbox.checked;
+                const woodMessage = woodBaseMessage.value;
+                const customerName = customerNameInput.value;
+                const customerPhone = customerPhoneInput.value;
+                const deliveryDate = deliveryDateInput.value;
+                const personalizations = candlePersonalization.value.split('\n').filter(p => p.trim() !== '');
+                
+                // Validaciones
+                if (!packaging || !candleType) {
+                    alert('Por favor, seleccione el tipo de empaque y tipo de vela.');
+                    return;
+                }
+                
+                if (!customerName) {
+                    alert('Por favor, ingrese su nombre.');
+                    return;
+                }
+                
+                if (!customerPhone) {
+                    alert('Por favor, ingrese su número de teléfono.');
+                    return;
+                }
+                
+                if (!deliveryDate) {
+                    alert('Por favor, seleccione una fecha de entrega.');
+                    return;
+                }
+                
+                // Calcular total
+                let total = prices[packaging][candleType];
+                let woodBaseCost = 0;
+                
+                if (hasWoodBase) {
+                    woodBaseCost = prices.woodBase;
+                    total += woodBaseCost;
+                }
+                
+                // Crear objeto de pedido
+                const order = {
+                    nombreCliente: customerName,
+                    telefonoCliente: customerPhone,
+                    tipoEmpaque: packaging,
+                    tipoVela: candleType,
+                    baseMadera: hasWoodBase ? 'Sí' : 'No',
+                    mensajeBaseMadera: woodMessage || 'No aplica',
+                    personalizacionVelas: personalizations.join(' | '),
+                    fechaRealizacion: new Date().toLocaleString('es-ES'),
+                    fechaEntrega: deliveryDate,
+                    total: total
+                };
+                
+                // Mostrar loading
+                loadingDiv.style.display = 'block';
+                confirmOrderBtn.disabled = true;
+                
+                try {
+                    // Enviar datos a Google Sheets
+                    await saveToGoogleSheets(order);
+                    
+                    const formattedDate = new Date(deliveryDate).toLocaleDateString('es-ES');
+                    alert(`¡Pedido confirmado con éxito!\n\nCliente: ${customerName}\nTeléfono: ${customerPhone}\nFecha de entrega: ${formattedDate}\nTotal: $${total.toLocaleString()}\n\nLos datos han sido guardados en Google Sheets.`);
+                    
+                    // Limpiar formulario
+                    resetForm();
+                    
+                } catch (error) {
+                    console.error('Error al guardar en Google Sheets:', error);
+                    alert('Error al guardar el pedido. Por favor, intente nuevamente.');
+                } finally {
+                    // Ocultar loading
+                    loadingDiv.style.display = 'none';
+                    confirmOrderBtn.disabled = false;
+                }
+            });
+            
+            // Función para guardar en Google Sheets
+            async function saveToGoogleSheets(orderData) {
+                const formData = new FormData();
+                
+                // Agregar todos los campos al FormData
+                Object.keys(orderData).forEach(key => {
+                    formData.append(key, orderData[key]);
+                });
+                
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+                
+                return await response.text();
+            }
+            
+            // Funciones auxiliares
+            function resetForm() {
+                packagingSelect.value = '';
+                candleTypeSelect.value = '';
+                woodBaseCheckbox.checked = false;
+                woodBaseMessageGroup.classList.add('hidden');
+                woodBaseMessage.value = '';
+                customerNameInput.value = '';
+                customerPhoneInput.value = '';
+                deliveryDateInput.value = '';
+                candlePersonalization.value = '';
+                confirmOrderBtn.innerHTML = '<i class="fas fa-check"></i><span>Confirmar Pedido</span>';
+                editingOrderId = null;
+            }
+        });
+    </script>
+</body>
+</html>
