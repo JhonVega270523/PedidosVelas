@@ -218,9 +218,13 @@
         }
         
         .btn-sm {
-            padding: 10px;
+            padding: 8px 12px;
             font-size: 0.9rem;
-            min-width: 40px;
+        }
+        
+        .btn-xs {
+            padding: 6px 10px;
+            font-size: 0.8rem;
         }
         
         .hidden {
@@ -289,6 +293,201 @@
             display: block;
         }
         
+        /* Productos - Diseño Simplificado */
+        .products-section {
+            margin-bottom: 25px;
+        }
+        
+        .product-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #e9ecef;
+            position: relative;
+        }
+        
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .product-number {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+        
+        .remove-product {
+            background: transparent;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .remove-product:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        
+        .product-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .quantity-input {
+            width: 100%;
+        }
+        
+        .add-product-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px dashed var(--secondary);
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .add-product-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary);
+        }
+        
+        /* Bases de Madera - Diseño Mejorado */
+        .wood-bases-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .wood-bases-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        
+        .wood-bases-header:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        
+        .wood-bases-header input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .wood-bases-header label {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .wood-bases-content {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .wood-bases-grid {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .wood-base-price {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+        
+        .wood-base-price .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .wood-base-price .label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .wood-base-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .wood-base-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .wood-base-quantity label {
+            margin-bottom: 0;
+            min-width: 100px;
+        }
+        
+        .wood-base-quantity input {
+            width: 100px;
+        }
+        
+        /* Resumen */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #ddd;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
         /* Galería de imágenes de velas */
         .candle-gallery {
             display: flex;
@@ -351,11 +550,6 @@
             color: var(--primary);
         }
         
-        .price {
-            font-weight: bold;
-            color: var(--accent);
-        }
-        
         /* Loading */
         .loading {
             display: none;
@@ -378,17 +572,62 @@
             100% { transform: rotate(360deg); }
         }
         
+        /* Línea contador para textarea */
+        .line-counter {
+            font-size: 0.8rem;
+            color: #666;
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        .line-counter.warning {
+            color: var(--warning);
+        }
+        
+        .line-counter.error {
+            color: var(--danger);
+        }
+        
         @media (max-width: 768px) {
-            .col {
-                flex: 100%;
+            .container {
+                padding: 10px;
             }
             
-            .nav-tabs {
-                flex-direction: column;
+            header {
+                padding: 20px 0;
+                margin-bottom: 20px;
             }
             
             h1 {
-                font-size: 2.2rem;
+                font-size: 1.8rem;
+                margin-bottom: 10px;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: row;
+            }
+            
+            .nav-tab {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+            
+            .col {
+                flex: 100%;
+                padding: 0 10px;
+            }
+            
+            .card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
             }
             
             .candle-gallery {
@@ -402,6 +641,41 @@
             
             .candle-gallery-image {
                 height: 150px;
+            }
+            
+            .product-fields {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .wood-bases-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .wood-base-quantity {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .wood-base-quantity input {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .nav-tab {
+                padding: 10px 8px;
+                font-size: 0.8rem;
+            }
+            
+            header {
+                padding: 15px 0;
             }
         }
     </style>
@@ -423,39 +697,7 @@
             <div class="row">
                 <div class="col">
                     <div class="card">
-                        <h2 class="card-title">Información del Pedido</h2>
-                        
-                        <div class="form-group">
-                            <label for="packaging">Tipo de Empaque:</label>
-                            <select id="packaging">
-                                <option value="">Seleccione un empaque</option>
-                                <option value="Caja">Caja</option>
-                                <option value="Bolsa">Bolsa</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="candleType">Tipo de Vela:</label>
-                            <select id="candleType">
-                                <option value="">Seleccione un tipo de vela</option>
-                                <option value="Blancas">Blancas</option>
-                                <option value="Mirellas">Mirellas</option>
-                                <option value="Pesebre">Pesebre</option>
-                                <option value="Colores">Colores</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <div class="checkbox-group">
-                                <input type="checkbox" id="woodBase">
-                                <label for="woodBase">Añadir Base en Madera (+$12.000)</label>
-                            </div>
-                        </div>
-                        
-                        <div id="woodBaseMessageGroup" class="form-group hidden">
-                            <label for="woodBaseMessage">Mensaje para personalizar la base en madera:</label>
-                            <textarea id="woodBaseMessage" rows="3" placeholder="Escribe el mensaje para personalizar la base..."></textarea>
-                        </div>
+                        <h2 class="card-title">Información del Cliente</h2>
                         
                         <div class="form-group">
                             <label for="customerName">Nombre de quien realiza el pedido:</label>
@@ -474,10 +716,61 @@
                     </div>
                     
                     <div class="card">
+                        <h2 class="card-title">Productos del Pedido</h2>
+                        
+                        <div class="products-section">
+                            <div id="productsContainer">
+                                <!-- Los productos se agregarán aquí dinámicamente -->
+                            </div>
+                            
+                            <button class="add-product-btn" id="addProductBtn">
+                                <i class="fas fa-plus"></i>
+                                Agregar otro producto
+                            </button>
+                        </div>
+                        
+                        <div class="wood-bases-section">
+                            <div class="wood-bases-header">
+                                <input type="checkbox" id="addWoodBases" onchange="toggleWoodBases()">
+                                <label for="addWoodBases">Bases de Madera Personalizadas</label>
+                            </div>
+                            
+                            <div id="woodBasesContainer" class="hidden">
+                                <div class="wood-bases-content">
+                                    <div class="wood-bases-grid">
+                                        <div class="wood-base-price">
+                                            <span class="price">$12.000</span>
+                                            <span class="label">cada base</span>
+                                        </div>
+                                        <div class="wood-base-fields">
+                                            <div class="wood-base-quantity">
+                                                <label for="woodBasesQuantity">Cantidad:</label>
+                                                <input type="number" id="woodBasesQuantity" min="1" value="1" class="quantity-input" onchange="updateOrderSummary()">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="woodBaseMessage">Mensaje para personalizar (opcional):</label>
+                                                <textarea id="woodBaseMessage" rows="3" placeholder="Escriba el mensaje que desea en las bases de madera..." onchange="updateOrderSummary()"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
                         <h2 class="card-title">Personalización de Velas</h2>
-                        <p>Ingrese hasta 10 nombres o palabras para personalizar las velas (una por línea):</p>
+                        <p>Ingrese hasta 10 nombres o palabras para personalizar las velas (una por línea) o deje vacío si desea las palabras predeterminadas:</p>
                         <div class="form-group">
-                            <textarea id="candlePersonalization" rows="10" placeholder="Escriba cada nombre o palabra en una línea diferente..."></textarea>
+                            <textarea id="candlePersonalization" rows="6" placeholder="Escriba cada nombre o palabra en una línea diferente..." oninput="countLines(this)"></textarea>
+                            <div id="lineCounter" class="line-counter">Líneas: 0/10</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="card-title">Resumen del Pedido</h2>
+                        <div id="orderSummary">
+                            <p style="color: #666; font-style: italic;">Agregue productos para ver el resumen</p>
                         </div>
                     </div>
                     
@@ -585,42 +878,44 @@
     </div>
 
     <script>
-        // URL de tu Google Apps Script Web App
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxY6WWEp9UnGflyVtPfwtqlLK2DmuP1yfP7FmjXgW9sZ8F2IIX-2TWZLLcXaJNOFFk/exec';
+        // URL de tu Google Apps Script Web App - REEMPLAZA CON TU URL REAL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx-Nc-0DazZxCjVYWjNzVI-kEQqQcUyUWdvRdmoy5HTDswdE9jIoeY3IR6U6RJl2_hK/exec';
+
+        // Precios de referencia
+        const prices = {
+            Caja: {
+                Blancas: 20000,
+                Mirellas: 22000,
+                Pesebre: 20000,
+                Colores: 23000
+            },
+            Bolsa: {
+                Blancas: 18000,
+                Mirellas: 20000,
+                Pesebre: 18000,
+                Colores: 22000
+            },
+            woodBase: 12000
+        };
 
         document.addEventListener('DOMContentLoaded', function() {
-            // Precios de referencia
-            const prices = {
-                Caja: {
-                    Blancas: 20000,
-                    Mirellas: 22000,
-                    Pesebre: 20000,
-                    Colores: 23000
-                },
-                Bolsa: {
-                    Blancas: 18000,
-                    Mirellas: 20000,
-                    Pesebre: 18000,
-                    Colores: 22000
-                },
-                woodBase: 12000
-            };
-            
             // Elementos del DOM
-            const packagingSelect = document.getElementById('packaging');
-            const candleTypeSelect = document.getElementById('candleType');
-            const woodBaseCheckbox = document.getElementById('woodBase');
-            const woodBaseMessageGroup = document.getElementById('woodBaseMessageGroup');
-            const woodBaseMessage = document.getElementById('woodBaseMessage');
             const customerNameInput = document.getElementById('customerName');
             const customerPhoneInput = document.getElementById('customerPhone');
             const deliveryDateInput = document.getElementById('deliveryDate');
             const candlePersonalization = document.getElementById('candlePersonalization');
             const confirmOrderBtn = document.getElementById('confirmOrderBtn');
             const loadingDiv = document.getElementById('loading');
+            const productsContainer = document.getElementById('productsContainer');
+            const addProductBtn = document.getElementById('addProductBtn');
+            const addWoodBasesCheckbox = document.getElementById('addWoodBases');
+            const woodBasesContainer = document.getElementById('woodBasesContainer');
+            const woodBasesQuantityInput = document.getElementById('woodBasesQuantity');
+            const woodBaseMessageInput = document.getElementById('woodBaseMessage');
+            const orderSummaryDiv = document.getElementById('orderSummary');
+            const lineCounter = document.getElementById('lineCounter');
             
-            // Variables globales
-            let editingOrderId = null;
+            let productCount = 0;
             
             // Configurar fecha mínima como hoy
             const today = new Date();
@@ -647,32 +942,22 @@
                 });
             });
             
-            // Mostrar/ocultar campo de mensaje para base de madera
-            woodBaseCheckbox.addEventListener('change', function() {
-                if (this.checked) {
-                    woodBaseMessageGroup.classList.remove('hidden');
-                } else {
-                    woodBaseMessageGroup.classList.add('hidden');
-                }
+            // Agregar producto
+            addProductBtn.addEventListener('click', function() {
+                addProductItem();
             });
+            
+            // Agregar primer producto por defecto
+            addProductItem();
             
             // Confirmar pedido
             confirmOrderBtn.addEventListener('click', async function() {
-                const packaging = packagingSelect.value;
-                const candleType = candleTypeSelect.value;
-                const hasWoodBase = woodBaseCheckbox.checked;
-                const woodMessage = woodBaseMessage.value;
                 const customerName = customerNameInput.value;
                 const customerPhone = customerPhoneInput.value;
                 const deliveryDate = deliveryDateInput.value;
-                const personalizations = candlePersonalization.value.split('\n').filter(p => p.trim() !== '');
+                const personalizations = candlePersonalization.value.trim();
                 
                 // Validaciones
-                if (!packaging || !candleType) {
-                    alert('Por favor, seleccione el tipo de empaque y tipo de vela.');
-                    return;
-                }
-                
                 if (!customerName) {
                     alert('Por favor, ingrese su nombre.');
                     return;
@@ -688,28 +973,41 @@
                     return;
                 }
                 
-                // Calcular total
-                let total = prices[packaging][candleType];
-                let woodBaseCost = 0;
-                
-                if (hasWoodBase) {
-                    woodBaseCost = prices.woodBase;
-                    total += woodBaseCost;
+                const products = getProductsData();
+                if (products.length === 0) {
+                    alert('Por favor, agregue al menos un producto al pedido.');
+                    return;
                 }
+                
+                // Validar líneas de personalización
+                const lines = personalizations.split('\n').filter(line => line.trim() !== '');
+                if (lines.length > 10) {
+                    alert('Por favor, ingrese máximo 10 nombres o palabras para personalizar las velas.');
+                    return;
+                }
+                
+                // Procesar personalización - si está vacío, usar "Palabras predeterminadas"
+                const personalizacionFinal = personalizations ? lines.join(' | ') : 'Palabras predeterminadas';
                 
                 // Crear objeto de pedido
                 const order = {
                     nombreCliente: customerName,
                     telefonoCliente: customerPhone,
-                    tipoEmpaque: packaging,
-                    tipoVela: candleType,
-                    baseMadera: hasWoodBase ? 'Sí' : 'No',
-                    mensajeBaseMadera: woodMessage || 'No aplica',
-                    personalizacionVelas: personalizations.join(' | '),
+                    productos: JSON.stringify(products),
+                    personalizacionVelas: personalizacionFinal,
                     fechaRealizacion: new Date().toLocaleString('es-ES'),
                     fechaEntrega: deliveryDate,
-                    total: total
+                    total: calculateTotal()
                 };
+                
+                // Agregar bases de madera si están seleccionadas
+                if (addWoodBasesCheckbox.checked) {
+                    order.basesMadera = 'Sí (' + woodBasesQuantityInput.value + ' unidades)';
+                    order.mensajeBaseMadera = woodBaseMessageInput.value || 'No aplica';
+                } else {
+                    order.basesMadera = 'No';
+                    order.mensajeBaseMadera = 'No aplica';
+                }
                 
                 // Mostrar loading
                 loadingDiv.style.display = 'block';
@@ -720,7 +1018,7 @@
                     await saveToGoogleSheets(order);
                     
                     const formattedDate = new Date(deliveryDate).toLocaleDateString('es-ES');
-                    alert(`¡Pedido confirmado con éxito!\n\nCliente: ${customerName}\nTeléfono: ${customerPhone}\nFecha de entrega: ${formattedDate}\nTotal: $${total.toLocaleString()}\n\nLos datos han sido guardados en Google Sheets.`);
+                    alert(`¡Pedido confirmado con éxito!\n\nCliente: ${customerName}\nTeléfono: ${customerPhone}\nFecha de entrega: ${formattedDate}\nTotal: $${calculateTotal().toLocaleString()}\n\nLos datos han sido guardados en Google Sheets.`);
                     
                     // Limpiar formulario
                     resetForm();
@@ -735,41 +1033,245 @@
                 }
             });
             
-            // Función para guardar en Google Sheets
-            async function saveToGoogleSheets(orderData) {
-                const formData = new FormData();
+            // Función para contar líneas
+            window.countLines = function(textarea) {
+                const lines = textarea.value.split('\n').filter(line => line.trim() !== '');
+                const lineCount = lines.length;
                 
-                // Agregar todos los campos al FormData
-                Object.keys(orderData).forEach(key => {
-                    formData.append(key, orderData[key]);
+                lineCounter.textContent = `Líneas: ${lineCount}/10`;
+                
+                // Cambiar color según el número de líneas
+                lineCounter.className = 'line-counter';
+                if (lineCount >= 8 && lineCount <= 10) {
+                    lineCounter.classList.add('warning');
+                } else if (lineCount > 10) {
+                    lineCounter.classList.add('error');
+                }
+            };
+            
+            // Función para agregar producto
+            function addProductItem() {
+                productCount++;
+                const productId = Date.now();
+                const productHtml = `
+                    <div class="product-item" data-id="${productId}">
+                        <div class="product-header">
+                            <div class="product-number">Producto ${productCount}</div>
+                            <button class="remove-product" onclick="removeProduct(${productId})" title="Eliminar producto">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="product-fields">
+                            <div class="form-group">
+                                <label>Tipo de Empaque:</label>
+                                <select class="packaging-select" onchange="updateOrderSummary()">
+                                    <option value="">Seleccione empaque</option>
+                                    <option value="Caja">Caja</option>
+                                    <option value="Bolsa">Bolsa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tipo de Vela:</label>
+                                <select class="candle-type-select" onchange="updateOrderSummary()">
+                                    <option value="">Seleccione vela</option>
+                                    <option value="Blancas">Blancas</option>
+                                    <option value="Mirellas">Mirellas</option>
+                                    <option value="Pesebre">Pesebre</option>
+                                    <option value="Colores">Colores</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Cantidad:</label>
+                                <input type="number" class="quantity-input" min="1" value="1" onchange="updateOrderSummary()">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productsContainer.insertAdjacentHTML('beforeend', productHtml);
+                updateOrderSummary();
+            }
+            
+            // Función para obtener datos de productos
+            function getProductsData() {
+                const products = [];
+                const productItems = productsContainer.querySelectorAll('.product-item');
+                
+                productItems.forEach(item => {
+                    const packaging = item.querySelector('.packaging-select').value;
+                    const candleType = item.querySelector('.candle-type-select').value;
+                    const quantity = parseInt(item.querySelector('.quantity-input').value);
+                    
+                    if (packaging && candleType && quantity > 0) {
+                        products.push({
+                            packaging: packaging,
+                            candleType: candleType,
+                            quantity: quantity,
+                            unitPrice: prices[packaging][candleType],
+                            subtotal: prices[packaging][candleType] * quantity
+                        });
+                    }
                 });
                 
-                const response = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    body: formData
+                return products;
+            }
+            
+            // Función para calcular total
+            function calculateTotal() {
+                let total = 0;
+                
+                // Sumar productos
+                const products = getProductsData();
+                products.forEach(product => {
+                    total += product.subtotal;
                 });
                 
-                if (!response.ok) {
-                    throw new Error('Error en la respuesta del servidor');
+                // Sumar bases de madera si están seleccionadas
+                if (addWoodBasesCheckbox.checked) {
+                    const woodBasesQuantity = parseInt(woodBasesQuantityInput.value) || 0;
+                    total += woodBasesQuantity * prices.woodBase;
                 }
                 
-                return await response.text();
+                return total;
+            }
+            
+            // Función para actualizar resumen
+            function updateOrderSummary() {
+                const products = getProductsData();
+                let summaryHtml = '';
+                
+                if (products.length === 0) {
+                    summaryHtml = '<p style="color: #666; font-style: italic;">Agregue productos para ver el resumen</p>';
+                } else {
+                    summaryHtml = '<div class="summary-items">';
+                    
+                    // Productos
+                    products.forEach((product, index) => {
+                        const displayPackaging = product.quantity > 1 ? 
+                            `${product.packaging} x${product.quantity}` : 
+                            product.packaging;
+                            
+                        summaryHtml += `
+                            <div class="summary-item">
+                                <span>${displayPackaging.toLowerCase()} de ${product.candleType.toLowerCase()}</span>
+                                <span class="price">$${product.subtotal.toLocaleString()}</span>
+                            </div>
+                        `;
+                    });
+                    
+                    // Bases de madera
+                    if (addWoodBasesCheckbox.checked) {
+                        const woodBasesQuantity = parseInt(woodBasesQuantityInput.value) || 0;
+                        const woodBasesSubtotal = woodBasesQuantity * prices.woodBase;
+                        summaryHtml += `
+                            <div class="summary-item">
+                                <span>${woodBasesQuantity} base(s) de madera</span>
+                                <span class="price">$${woodBasesSubtotal.toLocaleString()}</span>
+                            </div>
+                        `;
+                    }
+                    
+                    // Total
+                    const total = calculateTotal();
+                    summaryHtml += `
+                        <div class="summary-total">
+                            <span>TOTAL:</span>
+                            <span class="price">$${total.toLocaleString()}</span>
+                        </div>
+                    `;
+                    
+                    summaryHtml += '</div>';
+                }
+                
+                orderSummaryDiv.innerHTML = summaryHtml;
+            }
+            
+            // Función para guardar en Google Sheets
+            async function saveToGoogleSheets(orderData) {
+                // Crear objeto FormData con los nombres correctos
+                const formData = new URLSearchParams();
+                
+                // Agregar todos los campos con los nombres correctos
+                formData.append('nombreCliente', orderData.nombreCliente);
+                formData.append('telefonoCliente', orderData.telefonoCliente);
+                formData.append('productos', orderData.productos);
+                formData.append('personalizacionVelas', orderData.personalizacionVelas);
+                formData.append('fechaRealizacion', orderData.fechaRealizacion);
+                formData.append('fechaEntrega', orderData.fechaEntrega);
+                formData.append('total', orderData.total.toString());
+                formData.append('basesMadera', orderData.basesMadera);
+                formData.append('mensajeBaseMadera', orderData.mensajeBaseMadera);
+                
+                try {
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString()
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Error en la respuesta del servidor: ' + response.status);
+                    }
+                    
+                    const result = await response.text();
+                    if (result !== 'OK') {
+                        throw new Error('Error del servidor: ' + result);
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('Error al enviar datos:', error);
+                    throw error;
+                }
             }
             
             // Funciones auxiliares
             function resetForm() {
-                packagingSelect.value = '';
-                candleTypeSelect.value = '';
-                woodBaseCheckbox.checked = false;
-                woodBaseMessageGroup.classList.add('hidden');
-                woodBaseMessage.value = '';
                 customerNameInput.value = '';
                 customerPhoneInput.value = '';
                 deliveryDateInput.value = '';
                 candlePersonalization.value = '';
-                confirmOrderBtn.innerHTML = '<i class="fas fa-check"></i><span>Confirmar Pedido</span>';
-                editingOrderId = null;
+                productsContainer.innerHTML = '';
+                productCount = 0;
+                addWoodBasesCheckbox.checked = false;
+                woodBasesContainer.classList.add('hidden');
+                woodBasesQuantityInput.value = '1';
+                woodBaseMessageInput.value = '';
+                lineCounter.textContent = 'Líneas: 0/10';
+                lineCounter.className = 'line-counter';
+                addProductItem();
+                updateOrderSummary();
             }
+            
+            // Hacer funciones disponibles globalmente
+            window.removeProduct = function(productId) {
+                const productElement = document.querySelector(`.product-item[data-id="${productId}"]`);
+                if (productElement) {
+                    productElement.remove();
+                    productCount--;
+                    // Renumerar productos restantes
+                    const remainingProducts = productsContainer.querySelectorAll('.product-item');
+                    remainingProducts.forEach((product, index) => {
+                        const numberElement = product.querySelector('.product-number');
+                        if (numberElement) {
+                            numberElement.textContent = `Producto ${index + 1}`;
+                        }
+                    });
+                    updateOrderSummary();
+                }
+            };
+            
+            window.toggleWoodBases = function() {
+                if (addWoodBasesCheckbox.checked) {
+                    woodBasesContainer.classList.remove('hidden');
+                } else {
+                    woodBasesContainer.classList.add('hidden');
+                }
+                updateOrderSummary();
+            };
+            
+            window.updateOrderSummary = updateOrderSummary;
         });
     </script>
 </body>
